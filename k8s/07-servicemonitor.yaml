@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: iot-analytics
+  namespace: lab-iot
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: iot-analytics
+  namespaceSelector:
+    matchNames:
+      - lab-iot
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

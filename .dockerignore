@@ -1,0 +1,7 @@
+.git
+.idea
+.vscode
+**/*.log
+k8s/
+k6/
+README.md
